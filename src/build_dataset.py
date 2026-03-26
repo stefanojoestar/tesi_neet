@@ -232,12 +232,12 @@ def worldbank_indicator(indicator_code, value_name, start_year, end_year):
 # ─────────────────────────────────────────────────────
 
 def download_all(start_year, end_year):
-    """Scarica tutte le 20 variabili e le restituisce come lista di DataFrame."""
+    """Scarica tutte le  variabili e le restituisce come lista di DataFrame."""
 
     datasets = []
 
     # ── 1. NEETRATE: Tasso NEET 15-29 (Eurostat edat_lfse_20) ──
-    print("\n[1/20] NEETRATE – Tasso di NEET (15-29)")
+    print("\n[1/24] NEETRATE – Tasso di NEET (15-29)")
     df = eurostat_to_panel("edat_lfse_20",
                            {"age": "Y15-29", "sex": "T", "unit": "PC",
                             "training": "NO_FE_NO_NFE", "wstatus": "NEMP"},
@@ -245,7 +245,7 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 2. UNEMP: Disoccupazione giovanile 15-24 (OECD) ──
-    print("\n[2/20] UNEMP – Disoccupazione giovanile (15-24)")
+    print("\n[2/24] UNEMP – Disoccupazione giovanile (15-24)")
     df = oecd_rest_api("OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,",
                        {"AGE": "Y15T24", "SEX": "_T", "FREQ": "M"},
                        "UNEMP", start_year, end_year)
@@ -258,7 +258,7 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 3. EMP: Occupazione giovanile 15-29 (Eurostat yth_empl_020) ──
-    print("\n[3/20] EMP – Tasso di occupazione giovanile (15-29)")
+    print("\n[3/24] EMP – Tasso di occupazione giovanile (15-29)")
     df = eurostat_to_panel("yth_empl_020",
                            {"age": "Y15-24", "sex": "T", "unit": "PC",
                             "c_birth": "TOTAL"},
@@ -266,21 +266,21 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 4. DROPOUT: Abbandono scolastico precoce (Eurostat sdg_04_10) ──
-    print("\n[4/20] DROPOUT – Abbandono scolastico precoce (18-24)")
+    print("\n[4/24] DROPOUT – Abbandono scolastico precoce (18-24)")
     df = eurostat_to_panel("sdg_04_10",
                            {"sex": "T"},
                            "DROPOUT", start_year, end_year)
     datasets.append(df)
 
     # ── 5. TERED: Istruzione terziaria 25-34 (Eurostat sdg_04_20) ──
-    print("\n[5/20] TERED – Istruzione terziaria (25-34)")
+    print("\n[5/24] TERED – Istruzione terziaria (25-34)")
     df = eurostat_to_panel("sdg_04_20",
                            {"sex": "T"},
                            "TERED", start_year, end_year)
     datasets.append(df)
 
     # ── 6. AROPE: Rischio povertà 18-24 (Eurostat ilc_li02) ──
-    print("\n[6/20] AROPE – Rischio povertà (18-24)")
+    print("\n[6/24] AROPE – Rischio povertà (18-24)")
     df = eurostat_to_panel("ilc_li02",
                            {"age": "Y18-24", "sex": "T", "unit": "PC",
                             "indic_il": "LI_R_MD60"},
@@ -288,21 +288,21 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 7. SPEXP: Spesa protezione sociale % PIL (Eurostat spr_exp_func) ──
-    print("\n[7/20] SPEXP – Spesa protezione sociale (% PIL)")
+    print("\n[7/24] SPEXP – Spesa protezione sociale (% PIL)")
     df = eurostat_to_panel("spr_exp_type",
                            {"unit": "PC_GDP", "spdeps": "TOTAL"},
                            "SPEXP", start_year, end_year)
     datasets.append(df)
 
     # ── 8. FAMEXP: Spesa famiglia/figli % PIL (Eurostat spr_exp_ffa) ──
-    print("\n[8/20] FAMEXP – Spesa famiglia/figli (% PIL)")
+    print("\n[8/24] FAMEXP – Spesa famiglia/figli (% PIL)")
     df = eurostat_to_panel("spr_exp_ffa",
                            {"unit": "PC_GDP", "spdep": "SPR", "spdepm": "TOTAL"},
                            "FAMEXP", start_year, end_year)
     datasets.append(df)
 
     # ── 9. GDP: PIL pro capite PPS (Eurostat nama_10_pc) ──
-    print("\n[9/20] GDP – PIL pro capite (PPS)")
+    print("\n[9/24] GDP – PIL pro capite (PPS)")
     df = eurostat_to_panel("nama_10_pc",
                            {"unit": "CP_PPS_EU27_2020_HAB", "na_item": "B1GQ"},
                            "GDP", start_year, end_year)
@@ -312,12 +312,12 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 10. GINI: Indice di Gini (World Bank) ──
-    print("\n[10/20] GINI – Indice di Gini")
+    print("\n[10/24] GINI – Indice di Gini")
     df = worldbank_indicator("SI.POV.GINI", "GINI", start_year, end_year)
     datasets.append(df)
 
     # ── 11. FORNEET: NEET nati all'estero (Eurostat edat_lfse_28) ──
-    print("\n[11/20] FORNEET – NEET nati all'estero (15-29)")
+    print("\n[11/24] FORNEET – NEET nati all'estero (15-29)")
     df = eurostat_to_panel("edat_lfse_28",
                            {"age": "Y15-29", "sex": "T", "c_birth": "FOR", "unit": "PC",
                             "training": "NO_FE_NO_NFE", "wstatus": "NEMP"},
@@ -325,7 +325,7 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 12. MNEET: NEET maschi (Eurostat edat_lfse_20) ──
-    print("\n[12/20] MNEET – NEET maschi (15-29)")
+    print("\n[12/24] MNEET – NEET maschi (15-29)")
     df = eurostat_to_panel("edat_lfse_20",
                            {"age": "Y15-29", "sex": "M", "unit": "PC",
                             "training": "NO_FE_NO_NFE", "wstatus": "NEMP"},
@@ -333,7 +333,7 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 13. FNEET: NEET femmine (Eurostat edat_lfse_20) ──
-    print("\n[13/20] FNEET – NEET femmine (15-29)")
+    print("\n[13/24] FNEET – NEET femmine (15-29)")
     df = eurostat_to_panel("edat_lfse_20",
                            {"age": "Y15-29", "sex": "F", "unit": "PC",
                             "training": "NO_FE_NO_NFE", "wstatus": "NEMP"},
@@ -341,7 +341,7 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 14. NATNEET: NEET nativi (Eurostat edat_lfse_28) ──
-    print("\n[14/20] NATNEET – NEET nativi (15-29)")
+    print("\n[14/24] NATNEET – NEET nativi (15-29)")
     df = eurostat_to_panel("edat_lfse_28",
                            {"age": "Y15-29", "sex": "T", "c_birth": "NAT", "unit": "PC",
                             "training": "NO_FE_NO_NFE", "wstatus": "NEMP"},
@@ -349,14 +349,14 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 15. HOUSE: Housing cost overburden (Eurostat ilc_lvho07a) ──
-    print("\n[15/20] HOUSE – Housing cost overburden rate")
+    print("\n[15/24] HOUSE – Housing cost overburden rate")
     df = eurostat_to_panel("ilc_lvho07a",
                            {"age": "TOTAL", "sex": "T", "incgrp": "A_MD60"},
                            "HOUSE", start_year, end_year)
     datasets.append(df)
 
     # ── 16. HEALTH: Salute percepita 15-24 (OECD) ──
-    print("\n[16/20] HEALTH – Salute percepita (15-24)")
+    print("\n[16/24] HEALTH – Salute percepita (15-24)")
     # OECD Health Status - perceived health good/very good, age 15-24
     df = oecd_rest_api("OECD.ELS.HD,DSD_HEALTH_STAT@DF_PHS,1.1",
                        {"AGE": "Y15T24", "SEX": "_T", "HEALTH_STATUS": "G"},
@@ -370,7 +370,7 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 17. TEMP: Impiego temporaneo 15-24 (OECD) ──
-    print("\n[17/20] TEMP – Impiego temporaneo (15-24)")
+    print("\n[17/24] TEMP – Impiego temporaneo (15-24)")
     df = oecd_rest_api("OECD.ELS.SAE,DSD_TEMP@DF_TEMP_I,1.0",
                        {"AGE": "Y15T24", "SEX": "_T", "MEASURE": "EMP_TEMP"},
                        "TEMP", start_year, end_year)
@@ -383,10 +383,35 @@ def download_all(start_year, end_year):
     datasets.append(df)
 
     # ── 18. INTERNET: Famiglie con accesso Internet (Eurostat isoc_ci_in_h) ──
-    print("\n[18/20] INTERNET – Accesso Internet famiglie")
+    print("\n[18/24] INTERNET – Accesso Internet famiglie")
     df = eurostat_to_panel("isoc_ci_in_h",
                            {"unit": "PC_HH", "hhtyp": "TOTAL"},
                            "INTERNET", start_year, end_year)
+    datasets.append(df)
+
+    # ── 21. OVQ: Overqualification rate (Eurostat) ──
+    print("\n[21] OVQ – Overqualification rate")
+    df = eurostat_to_panel("lfsa_eoqgan",
+                           {"age": "Y15-34", "sex": "T", "unit": "PC_ACT"},
+                           "OVQ", start_year, end_year)
+    datasets.append(df)
+
+    # ── 22. LIFEXP: Life expectancy (World Bank) ──
+    print("\n[22] LIFEXP – Life expectancy")
+    df = worldbank_indicator("SP.DYN.LE00.IN", "LIFEXP", start_year, end_year)
+    datasets.append(df)
+
+    # ── 23. INAC: Inattività giovanile (Eurostat) ──
+    print("\n[23] INAC – Inattività giovanile (15-29)")
+    df = eurostat_to_panel("edat_lfse_20",
+                           {"age": "Y15-29", "sex": "T", "unit": "PC",
+                            "wstatus": "INAC"},
+                           "INAC", start_year, end_year)
+    datasets.append(df)
+
+    # ── 24. EDEXP: Spesa pubblica in educazione (% GDP) ──
+    print("\n[24] EDEXP – Spesa educazione (% GDP)")
+    df = worldbank_indicator("SE.XPD.TOTL.GD.ZS", "EDEXP", start_year, end_year)
     datasets.append(df)
 
     return datasets
@@ -439,7 +464,7 @@ def build_panel(datasets, start_year, end_year):
     # Riordina colonne come il Master Panel originale
     col_order = ["GEO", "YEAR", "NEETRATE", "UNEMP", "EMP", "DROPOUT", "TERED",
                  "AROPE", "SPEXP", "FAMEXP", "GDP", "GINI", "FORNEET", "NATNEET",
-                 "FORGAP", "MNEET", "FNEET", "GGAP", "HOUSE", "HEALTH", "TEMP", "INTERNET"]
+                 "FORGAP", "MNEET", "FNEET", "GGAP", "HOUSE", "HEALTH", "TEMP", "INTERNET", "OVQ", "LIFEXP", "INAC", "EDEXP"]
     existing_cols = [c for c in col_order if c in panel.columns]
     panel = panel[existing_cols].sort_values(["GEO", "YEAR"]).reset_index(drop=True)
 
