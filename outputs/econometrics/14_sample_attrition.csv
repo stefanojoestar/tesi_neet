@@ -1,0 +1,15 @@
+step,N,dropped_at_step
+Master panel,580,
++ require NEETRATE,574,6.0
++ require CRIME,440,134.0
++ require SUICIDE,358,82.0
++ require TEMP,358,0.0
++ require DROPOUT,358,0.0
++ require TERED,358,0.0
++ require FAMEXP,358,0.0
++ require GDP,345,13.0
++ require PENSEXP,345,0.0
++ require AROPE,342,3.0
++ require HOUSE,341,1.0
++ require GINI,331,10.0
++ require INTERNET,326,5.0

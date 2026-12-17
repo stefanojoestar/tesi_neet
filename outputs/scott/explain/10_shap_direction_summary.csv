@@ -1,0 +1,20 @@
+﻿feature,corr_feature_value_with_SHAP,interpretation,mean_abs_SHAP,rank
+UNEMP,0.8947227166552398,higher values tend to increase predicted NEETRATE,1.2000414,1
+GDP,-0.77966144969449,higher values tend to decrease predicted NEETRATE,0.86481357,2
+HEALTH,0.8458325571525769,higher values tend to increase predicted NEETRATE,0.7753761,3
+OVQ,0.8753891073388992,higher values tend to increase predicted NEETRATE,0.7175198,4
+FAMEXP,-0.40275106738437194,higher values tend to decrease predicted NEETRATE,0.6231561,5
+EMP,-0.9480838066299209,higher values tend to decrease predicted NEETRATE,0.56286484,6
+DROPOUT,0.9211276650479034,higher values tend to increase predicted NEETRATE,0.41476652,7
+TERED,-0.9111992406176858,higher values tend to decrease predicted NEETRATE,0.39185998,8
+GINI,0.8413720087769954,higher values tend to increase predicted NEETRATE,0.33660474,9
+INTERNET,-0.7551807111486966,higher values tend to decrease predicted NEETRATE,0.2902699,10
+CRIME,0.6459660753563896,higher values tend to increase predicted NEETRATE,0.28171214,11
+TEMP,-0.7594167026324766,higher values tend to decrease predicted NEETRATE,0.15074174,12
+LIFEXP,-0.8252768895581412,higher values tend to decrease predicted NEETRATE,0.12833656,13
+PENSEXP,0.6036617308927315,higher values tend to increase predicted NEETRATE,0.09600556,14
+AROPE,0.7436586825875398,higher values tend to increase predicted NEETRATE,0.085762404,15
+SPEXP,-0.09483969658535403,non-monotonic / weak directional pattern,0.07956624,16
+EDEXP,-0.3401506295257505,higher values tend to decrease predicted NEETRATE,0.05397063,17
+SUICIDE,0.12592224264923985,higher values tend to increase predicted NEETRATE,0.03197553,18
+HOUSE,-0.39047158073820304,higher values tend to decrease predicted NEETRATE,0.015591868,19

@@ -1,0 +1,13 @@
+metric,value
+Core frame country-years,493.0
+Valid EIRI-Core,465.0
+Valid EIRI-Core (%),94.32048681541582
+Strict complete cases,434.0
+Strict complete cases (%),88.03245436105477
+Extended frame country-years,377.0
+Valid EIRI-Extended,342.0
+Valid EIRI-Extended (%),90.71618037135278
+EIRI-Core observed min Z,-1.1444338618798957
+EIRI-Core observed max Z,2.654377409328484
+EIRI-Extended observed min Z,-1.11959113329624
+EIRI-Extended observed max Z,1.659654138575944

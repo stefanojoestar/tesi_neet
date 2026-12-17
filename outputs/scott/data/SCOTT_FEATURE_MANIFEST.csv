@@ -1,0 +1,35 @@
+feature,group,used_in_main_SCOTT,description
+NEETRATE,current_state,True,NEET rate observed at time t
+UNEMP,structural,True,Socioeconomic indicator observed at time t
+EMP,structural,True,Socioeconomic indicator observed at time t
+DROPOUT,structural,True,Socioeconomic indicator observed at time t
+TERED,structural,True,Socioeconomic indicator observed at time t
+AROPE,structural,True,Socioeconomic indicator observed at time t
+SPEXP,structural,True,Socioeconomic indicator observed at time t
+FAMEXP,structural,True,Socioeconomic indicator observed at time t
+GDP,structural,True,Socioeconomic indicator observed at time t
+GINI,structural,True,Socioeconomic indicator observed at time t
+HOUSE,structural,True,Socioeconomic indicator observed at time t
+HEALTH,structural,True,Socioeconomic indicator observed at time t
+TEMP,structural,True,Socioeconomic indicator observed at time t
+INTERNET,structural,True,Socioeconomic indicator observed at time t
+OVQ,structural,True,Socioeconomic indicator observed at time t
+LIFEXP,structural,True,Socioeconomic indicator observed at time t
+INAC,structural,True,Socioeconomic indicator observed at time t
+EDEXP,structural,True,Socioeconomic indicator observed at time t
+SUICIDE,structural,True,Socioeconomic indicator observed at time t
+CRIME,structural,True,Socioeconomic indicator observed at time t
+PENSEXP,structural,True,Socioeconomic indicator observed at time t
+EIRI_Z,EIRI,True,Structural vulnerability index observed at time t
+NEET_LAG1,dynamic,True,Lag/change feature using information available by time t
+NEET_CHANGE_1Y,dynamic,True,Lag/change feature using information available by time t
+EIRI_LAG1,dynamic,True,Lag/change feature using information available by time t
+EIRI_CHANGE_1Y,dynamic,True,Lag/change feature using information available by time t
+FORNEET,excluded_NEET_derived,False,Excluded to avoid near-direct reconstruction of the NEET target.
+NATNEET,excluded_NEET_derived,False,Excluded to avoid near-direct reconstruction of the NEET target.
+FORGAP,excluded_NEET_derived,False,Excluded to avoid near-direct reconstruction of the NEET target.
+MNEET,excluded_NEET_derived,False,Excluded to avoid near-direct reconstruction of the NEET target.
+FNEET,excluded_NEET_derived,False,Excluded to avoid near-direct reconstruction of the NEET target.
+GGAP,excluded_NEET_derived,False,Excluded to avoid near-direct reconstruction of the NEET target.
+AROPE_OLD,excluded_technical,False,Technical harmonization variable; not an analytical feature.
+AROPE_NEW,excluded_technical,False,Technical harmonization variable; not an analytical feature.

@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Citare questo repository come materiale di ricerca."
+title: "Io non ho scelto niente — Open Data per lo studio della vulnerabilità giovanile in Europa"
+authors:
+  - family-names: "D'Ottavi"
+    given-names: Stefano
+repository-code: "https://github.com/stefanojoestar/tesi_neet"

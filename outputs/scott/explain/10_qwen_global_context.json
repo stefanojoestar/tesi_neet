@@ -1,0 +1,262 @@
+{
+  "system": "SCOTT Explain",
+  "model": "XGBoost structural-only",
+  "feature_set": "B_no_INAC",
+  "excluded_proxies": [
+    "INAC"
+  ],
+  "target": "NEETRATE one year ahead",
+  "feature_year_min": 2007,
+  "feature_year_max": 2022,
+  "target_year_min": 2008,
+  "target_year_max": 2023,
+  "n_features": 19,
+  "features": [
+    "UNEMP",
+    "EMP",
+    "DROPOUT",
+    "TERED",
+    "AROPE",
+    "SPEXP",
+    "FAMEXP",
+    "GDP",
+    "GINI",
+    "HOUSE",
+    "HEALTH",
+    "TEMP",
+    "INTERNET",
+    "OVQ",
+    "LIFEXP",
+    "EDEXP",
+    "SUICIDE",
+    "CRIME",
+    "PENSEXP"
+  ],
+  "base_value": 13.153144836425781,
+  "holdout_2023_check": {
+    "N": 28,
+    "MAE": 1.3075444834572925,
+    "RMSE": 1.5902683406716922,
+    "R2": 0.8650258918662421
+  },
+  "training_target_year_max": 2022,
+  "explanation_scope": "Single fitted model on full frame; historical explanations are retrospective, not walk-forward predictions.",
+  "global_importance": [
+    {
+      "rank": 1,
+      "feature": "UNEMP",
+      "mean_abs_SHAP": 1.20004141330719,
+      "mean_signed_SHAP": -0.009084561839699745
+    },
+    {
+      "rank": 2,
+      "feature": "GDP",
+      "mean_abs_SHAP": 0.8648135662078857,
+      "mean_signed_SHAP": 0.038059331476688385
+    },
+    {
+      "rank": 3,
+      "feature": "HEALTH",
+      "mean_abs_SHAP": 0.7753760814666748,
+      "mean_signed_SHAP": -0.0163149144500494
+    },
+    {
+      "rank": 4,
+      "feature": "OVQ",
+      "mean_abs_SHAP": 0.7175198197364807,
+      "mean_signed_SHAP": -0.0067711807787418365
+    },
+    {
+      "rank": 5,
+      "feature": "FAMEXP",
+      "mean_abs_SHAP": 0.6231560707092285,
+      "mean_signed_SHAP": -0.051002807915210724
+    },
+    {
+      "rank": 6,
+      "feature": "EMP",
+      "mean_abs_SHAP": 0.5628648400306702,
+      "mean_signed_SHAP": 0.033602140843868256
+    },
+    {
+      "rank": 7,
+      "feature": "DROPOUT",
+      "mean_abs_SHAP": 0.4147665202617645,
+      "mean_signed_SHAP": -0.03258867561817169
+    },
+    {
+      "rank": 8,
+      "feature": "TERED",
+      "mean_abs_SHAP": 0.3918599784374237,
+      "mean_signed_SHAP": -0.044346295297145844
+    },
+    {
+      "rank": 9,
+      "feature": "GINI",
+      "mean_abs_SHAP": 0.3366047441959381,
+      "mean_signed_SHAP": -0.02005193941295147
+    },
+    {
+      "rank": 10,
+      "feature": "INTERNET",
+      "mean_abs_SHAP": 0.2902699112892151,
+      "mean_signed_SHAP": -0.05361539125442505
+    },
+    {
+      "rank": 11,
+      "feature": "CRIME",
+      "mean_abs_SHAP": 0.281712144613266,
+      "mean_signed_SHAP": 0.002474443055689335
+    },
+    {
+      "rank": 12,
+      "feature": "TEMP",
+      "mean_abs_SHAP": 0.15074174106121063,
+      "mean_signed_SHAP": 0.009036555886268616
+    },
+    {
+      "rank": 13,
+      "feature": "LIFEXP",
+      "mean_abs_SHAP": 0.128336563706398,
+      "mean_signed_SHAP": 0.020646054297685623
+    },
+    {
+      "rank": 14,
+      "feature": "PENSEXP",
+      "mean_abs_SHAP": 0.09600555896759033,
+      "mean_signed_SHAP": -0.0005066250450909138
+    },
+    {
+      "rank": 15,
+      "feature": "AROPE",
+      "mean_abs_SHAP": 0.0857624039053917,
+      "mean_signed_SHAP": -0.010831092484295368
+    },
+    {
+      "rank": 16,
+      "feature": "SPEXP",
+      "mean_abs_SHAP": 0.07956624031066895,
+      "mean_signed_SHAP": -0.007307672873139381
+    },
+    {
+      "rank": 17,
+      "feature": "EDEXP",
+      "mean_abs_SHAP": 0.05397063121199608,
+      "mean_signed_SHAP": 0.015758268535137177
+    },
+    {
+      "rank": 18,
+      "feature": "SUICIDE",
+      "mean_abs_SHAP": 0.031975530087947845,
+      "mean_signed_SHAP": 0.002782599302008748
+    },
+    {
+      "rank": 19,
+      "feature": "HOUSE",
+      "mean_abs_SHAP": 0.015591868199408054,
+      "mean_signed_SHAP": 0.00017969656619243324
+    }
+  ],
+  "direction_summary": [
+    {
+      "feature": "UNEMP",
+      "corr_feature_value_with_SHAP": 0.8947227166552398,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "GDP",
+      "corr_feature_value_with_SHAP": -0.77966144969449,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    },
+    {
+      "feature": "HEALTH",
+      "corr_feature_value_with_SHAP": 0.8458325571525769,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "OVQ",
+      "corr_feature_value_with_SHAP": 0.8753891073388992,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "FAMEXP",
+      "corr_feature_value_with_SHAP": -0.40275106738437194,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    },
+    {
+      "feature": "EMP",
+      "corr_feature_value_with_SHAP": -0.9480838066299209,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    },
+    {
+      "feature": "DROPOUT",
+      "corr_feature_value_with_SHAP": 0.9211276650479034,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "TERED",
+      "corr_feature_value_with_SHAP": -0.9111992406176858,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    },
+    {
+      "feature": "GINI",
+      "corr_feature_value_with_SHAP": 0.8413720087769954,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "INTERNET",
+      "corr_feature_value_with_SHAP": -0.7551807111486966,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    },
+    {
+      "feature": "CRIME",
+      "corr_feature_value_with_SHAP": 0.6459660753563896,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "TEMP",
+      "corr_feature_value_with_SHAP": -0.7594167026324766,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    },
+    {
+      "feature": "LIFEXP",
+      "corr_feature_value_with_SHAP": -0.8252768895581412,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    },
+    {
+      "feature": "PENSEXP",
+      "corr_feature_value_with_SHAP": 0.6036617308927315,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "AROPE",
+      "corr_feature_value_with_SHAP": 0.7436586825875398,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "SPEXP",
+      "corr_feature_value_with_SHAP": -0.09483969658535403,
+      "interpretation": "non-monotonic / weak directional pattern"
+    },
+    {
+      "feature": "EDEXP",
+      "corr_feature_value_with_SHAP": -0.3401506295257505,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    },
+    {
+      "feature": "SUICIDE",
+      "corr_feature_value_with_SHAP": 0.12592224264923985,
+      "interpretation": "higher values tend to increase predicted NEETRATE"
+    },
+    {
+      "feature": "HOUSE",
+      "corr_feature_value_with_SHAP": -0.39047158073820304,
+      "interpretation": "higher values tend to decrease predicted NEETRATE"
+    }
+  ],
+  "guardrails": [
+    "SCOTT Explain is predictive/descriptive, not causal.",
+    "SHAP values explain model output, not real-world causal effects.",
+    "Qwen must verbalize supplied quantitative results and must not invent missing statistics."
+  ]
+}

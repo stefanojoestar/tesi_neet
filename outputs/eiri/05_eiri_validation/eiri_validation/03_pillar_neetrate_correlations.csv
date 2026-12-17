@@ -1,0 +1,5 @@
+pillar,pillar_label,N,pearson,spearman
+LABOUR_Z,Labour-market exclusion,489,0.9112332020503402,0.8959201519917009
+EDUCATION_Z,Education & human capital,489,0.5890076414640887,0.4282317327246238
+MATERIAL_Z,Material deprivation & inequality,480,0.6576038634918325,0.5665916169793783
+SOCIAL_Z,Social protection & opportunities,468,0.6481889334896664,0.6598366695005093

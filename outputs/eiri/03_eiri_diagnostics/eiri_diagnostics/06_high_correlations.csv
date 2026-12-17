@@ -1,0 +1,2 @@
+indicator_1,indicator_2,correlation,abs_correlation,same_pillar,pillar_1,pillar_2,diagnostic_note
+SPEXP,PENSEXP,0.8245369576739744,0.8245369576739744,True,Social protection & opportunities,Social protection & opportunities,Potential within-pillar double counting

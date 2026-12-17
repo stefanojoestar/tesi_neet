@@ -1,0 +1,32 @@
+indicator,role_initial,reason_initial
+GEO,IDENTIFIER,
+YEAR,IDENTIFIER,
+NEETRATE,VALIDATION_EXCLUDE,Outcome principale per la validazione esterna/convergente dell'EIRI.
+UNEMP,CORE_CANDIDATE,Disoccupazione; indicatore direttamente pertinente all'esclusione dal mercato del lavoro.
+EMP,REVIEW,Occupazione; potenziale forte ridondanza con UNEMP/INAC.
+DROPOUT,CORE_CANDIDATE,Abbandono scolastico; fattore di vulnerabilità giovanile.
+TERED,CORE_CANDIDATE,Istruzione terziaria; proxy di capitale umano.
+AROPE,CORE_CANDIDATE,Rischio di povertà o esclusione sociale.
+SPEXP,REVIEW,Spesa sociale generale; possibile sovrapposizione con componenti specifiche.
+FAMEXP,CORE_CANDIDATE,Spesa/protezione per famiglie; sostegno istituzionale.
+GDP,CORE_CANDIDATE,Risorse economiche aggregate; da verificare per ridondanza con altri indicatori.
+GINI,CORE_CANDIDATE,Disuguaglianza nella distribuzione del reddito.
+FORNEET,VALIDATION_EXCLUDE,Decomposizione/variante del fenomeno NEET: rischio di circolarità.
+NATNEET,VALIDATION_EXCLUDE,Decomposizione/variante del fenomeno NEET: rischio di circolarità.
+FORGAP,VALIDATION_EXCLUDE,Gap costruito da misure NEET: rischio di circolarità.
+MNEET,VALIDATION_EXCLUDE,Decomposizione NEET per sesso: rischio di circolarità.
+FNEET,VALIDATION_EXCLUDE,Decomposizione NEET per sesso: rischio di circolarità.
+GGAP,VALIDATION_EXCLUDE,Gap costruito da misure NEET: rischio di circolarità.
+HOUSE,CORE_CANDIDATE,Housing cost overburden / pressione abitativa.
+HEALTH,REVIEW,Definizione e direzione da verificare prima dell'inclusione.
+TEMP,ROBUSTNESS,Shock/clima; relazione con vulnerabilità non sufficientemente unidirezionale per il Core.
+INTERNET,CORE_CANDIDATE,Inclusione/accesso digitale.
+OVQ,CORE_CANDIDATE,Mismatch/overqualification; misura qualità dell'inserimento occupazionale.
+LIFEXP,ROBUSTNESS,"Indicatore strutturale di salute, ma poco youth-specific."
+INAC,CORE_CANDIDATE,Inattività; distinta dalla sola disoccupazione.
+EDEXP,REVIEW,"Spesa per istruzione; indicatore di contesto/input, da distinguere dagli outcome."
+SUICIDE,EXTENDED_CANDIDATE,Indicatore di distress; rilevante ma con possibile copertura limitata.
+CRIME,EXTENDED_CANDIDATE,Contesto sociale; rilevante ma con possibile copertura limitata.
+PENSEXP,ROBUSTNESS,Segno teorico ambiguo per la vulnerabilità giovanile; non Core senza giustificazione.
+AROPE_OLD,TECHNICAL_EXCLUDE,Variabile tecnica di armonizzazione.
+AROPE_NEW,TECHNICAL_EXCLUDE,Variabile tecnica di armonizzazione.

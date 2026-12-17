@@ -1,0 +1,65 @@
+EIRI v1.0 - FROZEN BUILD SPECIFICATION
+======================================
+
+CORE PERIOD
+-----------
+2007-2023
+
+CORE INDICATORS
+---------------
+LABOUR:
+  UNEMP (+), INAC (+), OVQ (+)
+  minimum availability: 2/3
+
+EDUCATION:
+  DROPOUT (+), TERED (-)
+  minimum availability: 2/2
+
+MATERIAL:
+  AROPE (+), HOUSE (+), GINI (+), GDP (-)
+  minimum availability: 3/4
+
+SOCIAL:
+  FAMEXP (-), INTERNET (-)
+  minimum availability: 2/2
+
+STANDARDIZATION
+---------------
+Pooled z-scores over 2007-2023.
+Protective indicators are sign-reversed after standardization.
+
+WEIGHTING
+---------
+Within-pillar: equal weight among available eligible indicators.
+Across pillars: equal weight, 25% each.
+
+MISSING DATA
+------------
+No statistical imputation.
+EIRI-Core is computed only if all four pillars satisfy their
+pre-specified minimum-availability rule.
+
+ROBUSTNESS
+----------
+EIRI-CC requires all 11/11 Core indicators.
+
+EXTENDED INDEX
+--------------
+Period: 2011-2023.
+Adds DISTRESS pillar:
+  SUICIDE (+), CRIME (+)
+Both required.
+Five pillars receive 20% each.
+
+SCALING
+-------
+EIRI_Z is retained as the analytical score.
+EIRI_0_100 is a min-max transformation based on the observed
+Core support over 2007-2023.
+EIRI-CC uses the same Core scaling parameters.
+
+CIRCULARITY
+-----------
+NEETRATE and NEET decompositions are excluded from index construction.
+NEETRATE may be carried into the analytic output solely for subsequent
+external/convergent validation in 05_eiri_validation.py.
