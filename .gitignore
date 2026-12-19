@@ -12,3 +12,12 @@ __pycache__/
 **/assist/
 **/conversation_history.json
 /data/regenerated/
+
+# Local backups and temporary files
+*.bak
+*.tmp
+*.old
+.env.*
+~$*
+.DS_Store
+Thumbs.db

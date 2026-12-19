@@ -73,7 +73,7 @@ for f in [GLOBAL_CONTEXT_FILE, LOCAL_CONTEXT_FILE, EIRI_FILE]:
         sys.exit(1)
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
-DEFAULT_MODEL = "qwen2.5:3b"
+DEFAULT_MODEL = "qwen3:4b"
 
 FEATURE_LABELS = {
     "INAC": "inattività",
@@ -832,6 +832,26 @@ def validate_semantics(answer, context=None):
 # 4. OLLAMA
 # ============================================================
 
+def ollama_qwen3_choice(prompt, model):
+    # Match the successful direct Ollama diagnostic: non-streaming JSON schema.
+    schema = {"type": "object", "properties": {"choice": {"type": "string", "enum": ["A", "B"]}}, "required": ["choice"], "additionalProperties": False}
+    payload = {"model": model, "prompt": prompt.replace("Rispondi esclusivamente A oppure B. Non riscrivere il testo.", "Restituisci esclusivamente un oggetto JSON con chiave choice e valore A o B. Non riscrivere il testo.") + " /no_think", "think": False, "stream": False, "format": schema, "options": {"temperature": 0, "num_predict": 64}}
+    print("SCOTT > Qwen3 JSON schema (stream=False, num_predict=64)", flush=True)
+    req = urllib.request.Request(OLLAMA_URL, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=600) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        print("SCOTT > done_reason:", data.get("done_reason"), "eval_count:", data.get("eval_count"), flush=True)
+        if data.get("done") is not True or data.get("done_reason") != "stop":
+            raise RuntimeError("Generazione JSON non completata regolarmente.")
+        parsed = json.loads(data.get("response", ""))
+        if not isinstance(parsed, dict) or set(parsed) != {"choice"} or parsed["choice"] not in ("A", "B"):
+            raise RuntimeError("Scelta JSON fuori dalle opzioni autorizzate.")
+        return parsed["choice"]
+    except (OSError, ValueError, TypeError) as exc:
+        raise RuntimeError("Errore Ollama JSON: " + str(exc)) from exc
+
+
 def ollama_generate(prompt, model=DEFAULT_MODEL):
     """
     Stream Ollama JSONL responses.
@@ -839,6 +859,9 @@ def ollama_generate(prompt, model=DEFAULT_MODEL):
     Streaming matters on CPU because urllib receives response headers/data
     as generation begins instead of waiting for the whole answer.
     """
+    if model.lower().split(":")[0] == "qwen3":
+        return ollama_qwen3_choice(prompt, model)
+
     body = json.dumps({
         "model": model,
         "system": SYSTEM_PROMPT,

@@ -1,0 +1,14 @@
+{
+  "master": "data/Master_Panel_TEST_VALIDATO.xlsx",
+  "sha256": "aabc69fd1ec606b81f900ac0c57cee6778f5e06623c0ac98f175a7fae74c54ad",
+  "sheet": "Panel",
+  "rows": 580,
+  "countries": 29,
+  "period": [
+    2004,
+    2023
+  ],
+  "original_extraction_dates": null,
+  "audit_date": "2026-12-19",
+  "source": "local repository archive"
+}

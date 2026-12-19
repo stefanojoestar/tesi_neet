@@ -1,0 +1,39 @@
+code,GEO,observed_2024,flag
+EU27_2020,European Union - 27 countries (from 2020),11.2,
+EA21,Euro area – 21 countries (from 2026),11.2,
+BE,Belgium,9.9,b
+BG,Bulgaria,12.7,b
+CZ,Czechia,8.6,
+DK,Denmark,8.0,
+DE,Germany,8.9,b
+EE,Estonia,11.0,
+IE,Ireland,7.6,b
+EL,Greece,14.2,b
+ES,Spain,12.0,d
+FR,France,12.6,bd
+HR,Croatia,10.6,
+IT,Italy,15.2,
+CY,Cyprus,12.7,
+LV,Latvia,10.7,
+LT,Lithuania,14.7,
+LU,Luxembourg,9.9,
+HU,Hungary,10.9,
+MT,Malta,7.7,
+NL,Netherlands,4.9,
+AT,Austria,9.2,
+PL,Poland,9.4,
+PT,Portugal,8.7,
+RO,Romania,19.4,
+SI,Slovenia,7.6,
+SK,Slovakia,10.7,
+FI,Finland,10.0,
+SE,Sweden,6.3,
+IS,Iceland,5.0,
+NO,Norway,6.8,
+CH,Switzerland,9.0,
+UK,United Kingdom,,
+BA,Bosnia and Herzegovina,20.1,
+ME,Montenegro,17.8,
+MK,North Macedonia,22.6,
+RS,Serbia,14.9,
+TR,Türkiye,25.9,

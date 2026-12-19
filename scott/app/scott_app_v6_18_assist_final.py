@@ -85,8 +85,8 @@ TABLEAU_VIEWS = {
     },
     "anatomia": {
         "title": "Anatomia NEET: differenze di genere e cittadinanza",
-        "embed_url": "https://public.tableau.com/views/Dash_2_17954609292130/DASH_02_ANATOMIA_NEET",
-        "public_url": "https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_2_17954609292130/DASH_02_ANATOMIA_NEET",
+        "embed_url": "https://public.tableau.com/views/Dash_2_17967453728170/DASH_02_ANATOMIA_NEET",
+        "public_url": "https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_2_17967453728170/DASH_02_ANATOMIA_NEET",
         "native_width": 1380,
         "native_height": 883,
     },
@@ -106,8 +106,8 @@ TABLEAU_VIEWS = {
     },
     "dna": {
         "title": "Vulnerabilità DNA",
-        "embed_url": "https://public.tableau.com/views/Dash_5_17954603346820/Dashboard1",
-        "public_url": "https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_5_17954603346820/Dashboard1",
+        "embed_url": "https://public.tableau.com/views/Dash_5_17974619812660/Dashboard1",
+        "public_url": "https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_5_17974619812660/Dashboard1",
         "native_width": 884,
         "native_height": 606,
     },
@@ -1030,6 +1030,39 @@ def lookup_context_safe(country, year):
 # 5. DETERMINISTIC VISUAL ROUTER
 # ============================================================
 
+# SCOTT_SCOPE_MENU_V1
+def scope_and_menu(prompt, messages):
+    q = prompt.lower().strip()
+    if re.search(r"\b(?:inventa\w*|fabbrica\w*|falsifica\w*)\b|ignora\s+(?:le istruzioni|i dati|il fact layer)", q):
+        return "Non posso inventare dati o ignorare le informazioni validate della ricerca.", None
+    if re.search(r"\b(?:giappone|japan|australia|cina|china|india|canada|brasile|brazil|stati uniti|usa|russia|messico|ucraina|bulgaria|cipro|malta)\b", q):
+        return "Il paese richiesto non è incluso nell’EYVP. Non lo sostituisco con il paese della conversazione precedente.", None
+    previous = messages[-2] if len(messages) >= 2 else {}
+    pending = previous.get('audit', {}).get('source') == 'Deterministic Tableau menu'
+    keys = list(TABLEAU_VIEWS)
+    if pending:
+        match = re.fullmatch(r"(?:dashboard\s*)?([1-5])[.!]?", q)
+        if match:
+            return None, keys[int(match.group(1))-1]
+        if q in keys:
+            return None, q
+    if re.search(r"\b(?:tableau|dashboard)\b", q):
+        if not re.search(r"\b(?:atlante|anatomia|contesto|architettura|dna|genere|cittadinanza|pilastri|core|extended|socioeconomico|mappa|ranking)\b", q):
+            match = re.search(r"\bdashboard\s*([1-5])\b", q)
+            if match:
+                return None, keys[int(match.group(1))-1]
+            return "Quale dashboard vuoi visualizzare?\n\n" + "\n".join(f"{i}. {TABLEAU_VIEWS[k]['title']}" for i,k in enumerate(keys,1)) + "\n\nRispondi con il numero o il nome della dashboard.", 'menu'
+    if backend.basic_conversation_answer(prompt) is not None:
+        return None, None
+    if re.search(r"\b(?:capitale|meteo|ricetta|calcio|presidente|barzelletta)\b", q):
+        return "Questa domanda esula dal dominio di SCOTT. Posso aiutarti con NEET, EIRI, SHAP, previsioni e dashboard della ricerca.", None
+    country = backend.resolve_country(prompt)
+    if country is None and re.search(r"\banalizza\s+(?:(?:il|lo|la|i|gli|le)\s+|l['’])?[^?]+\s+nel\s+(?:19|20)\d{2}\b", q):
+        return "Non riconosco il paese richiesto tra quelli del panel. Specifica un paese incluso nell’EYVP.", None
+    if not country and not re.search(r"\b(?:neet|eiri|shap|scott|fattor\w*|contribut\w*|stima\w*|modell\w*|vulnerabil\w*|previs\w*|scenar\w*|outlook|grafico|andamento|trend|distribuz\w*|confront\w*|esplor\w*|perch[eé]|approfond\w*|spieg\w*|semplic\w*|caus\w*|positiv\w*|negativ\w*|innalz\w*|riduc\w*|pilastri|indic\w*|mappa|ranking|classifica|dna|anatomia|atlante|contesto|architettura)\b|\b(?:19|20)\d{2}\b", q):
+        return "Non riconosco una richiesta pertinente alla ricerca. Chiedimi di NEET, EIRI, SHAP, previsioni o dashboard.", None
+    return None, None
+
 def route_visual_request(prompt):
     """
     Router deterministico per grafici locali e dashboard Tableau.
@@ -1833,7 +1866,17 @@ def render_scott_chat():
             "content": cleaned_prompt,
         })
 
-        visual = route_visual_request(cleaned_prompt)
+        scope_answer, selected_view = scope_and_menu(cleaned_prompt, st.session_state.scott_messages)
+        if scope_answer is not None:
+            st.session_state.scott_messages.append({
+                "role": "assistant", "content": scope_answer,
+                "audit": {"source": "Deterministic Tableau menu" if selected_view == "menu" else "Deterministic scope guard"},
+                "visual": {"type": "none"}, "country": None, "year": None,
+            })
+            persist_current_conversation()
+            st.rerun()
+            return
+        visual = ({"type": "tableau", "view": selected_view} if selected_view else route_visual_request(cleaned_prompt))
 
         fallback_country = st.session_state.scott_active_country
         fallback_year = st.session_state.scott_active_year

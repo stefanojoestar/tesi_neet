@@ -30,6 +30,7 @@ Machine Learning e Visual Analytics.
 | Directory | Contenuto |
 |---|---|
 | `data/` | Master Panel ufficiale validato |
+| `docs/eyvp/` | Documentazione e metadati EYVP |
 | `scripts/` | Pipeline statistica e computazionale |
 | `outputs/` | Risultati scientifici validati |
 | `scott/` | Applicazione Streamlit e risorse runtime |
@@ -44,7 +45,7 @@ Creazione dell'ambiente virtuale e installazione delle dipendenze:
 
 ```bash
 python -m venv .venv
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 Il file `requirements-lock.txt` documenta le versioni dei pacchetti
@@ -74,23 +75,97 @@ per preservare gli output scientifici originali.
 
 I modelli serializzati non sono inclusi e possono essere rigenerati.
 
+## Documentazione EYVP
+
+La directory [`docs/eyvp/`](docs/eyvp/) contiene la documentazione
+metodologica del dataset, il dizionario delle variabili, l'elenco
+dei paesi, la copertura delle osservazioni e le informazioni
+sulla provenienza dei dati.
+
+## Validazioni aggiuntive
+
+- Sensitivity analysis dell'EIRI-Core senza INAC.
+- PCA esplorativa degli indicatori costitutivi dell'EIRI.
+- Analisi del bias delle previsioni per orizzonte temporale.
+- Validazione ex post mediante osservazioni Eurostat del 2024.
+
+| Analisi | Script | Risultati |
+|---|---|---|
+| EIRI | [19_reviewer_sensitivity.py](scripts/03_eiri/19_reviewer_sensitivity.py) | [Output](outputs/eiri/19_reviewer_sensitivity/) |
+| Forecast | [20_reviewer_forecast.py](scripts/07_forecast_outlook/20_reviewer_forecast.py) | [Output](outputs/scott/reviewer_forecast/) |
+
+Le osservazioni del 2024 sono utilizzate esclusivamente per la
+validazione esterna, senza modificare il Master Panel originale.
+
 ## SCOTT
+
+**Social Context-Oriented Trajectory Tracker**
 
 SCOTT integra modelli XGBoost, contributi SHAP, analisi previsionali,
 scenari esplorativi e un assistente linguistico locale basato su
-Qwen 2.5 3B tramite Ollama.
+Qwen3 4B tramite Ollama.
 
-Le risposte dell'assistente sono vincolate a informazioni validate,
-con meccanismi di controllo e fallback deterministico.
+### Architettura
+
+- Riconoscimento deterministico delle richieste.
+- Recupero delle informazioni da risultati scientifici validati.
+- Gestione del contesto conversazionale.
+- Selezione linguistica vincolata mediante JSON Schema.
+- Validazione delle risposte e fallback deterministico.
+- Gestione delle richieste estranee al dominio di analisi.
+- Instradamento delle richieste grafiche.
+- Integrazione delle cinque dashboard Tableau.
+
+Il modello linguistico non genera autonomamente dati statistici,
+stime econometriche o previsioni.
+
+### Installazione e avvio
+
+Installare [Ollama](https://ollama.com/) e scaricare il modello:
+
+```bash
+ollama pull qwen3:4b
+```
+
+Dalla radice del repository, in ambiente Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run scott/app/scott_app_v6_18_assist_final.py
+```
+
+L'applicazione viene resa disponibile all'indirizzo
+http://localhost:8501.
 
 Gli input runtime dell'applicazione sono inclusi nella directory
 `scott/` e devono essere sincronizzati esplicitamente in caso
 di rigenerazione dei risultati scientifici.
 
+### Collaudo funzionale
+
+| Modello | Risposte valide | Fallback | Tempo medio |
+|---|---:|---:|---:|
+| Qwen 2.5 3B | 6/6 | 0 | 2,78 s |
+| Qwen3 4B | 6/6 | 0 | 4,12 s |
+
+Il collaudo documenta la compatibilità operativa delle configurazioni
+esaminate. Non costituisce un benchmark generale della qualità
+linguistica o delle prestazioni computazionali dei modelli.
+
+- [Script di collaudo](scott/scripts/21_reviewer_qwen_comparison.py)
+- [Risultati del collaudo](outputs/scott/reviewer_qwen_comparison_nonstream.csv)
+
 ## Tableau
 
-La directory `tableau/` contiene le origini dati definitive
-e i cinque workbook TWBX utilizzati nella ricerca.
+La directory `tableau/` contiene le origini dati e i workbook
+Tableau inclusi nel repository.
+
+Le dashboard interattive sono consultabili su Tableau Public:
+
+1. [Atlante europeo della vulnerabilità giovanile](https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_1_17954607596890/DASH_01_ATLANTE_EUROPEO)
+2. [Anatomia NEET](https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_2_17967453728170/DASH_02_ANATOMIA_NEET)
+3. [Contesto socioeconomico europeo](https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_3_17954590500800/Dashboard1)
+4. [Architettura dell'indice EIRI](https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_4_17954596045430/Dashboard1)
+5. [Vulnerability DNA](https://public.tableau.com/app/profile/stefano.d.ottavi/viz/Dash_5_17974619812660/Dashboard1)
 
 ## Integrità
 

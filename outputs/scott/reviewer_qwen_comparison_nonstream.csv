@@ -1,0 +1,13 @@
+model,question,source,valid_choice,fallback,seconds
+qwen2.5:3b,Analizza l’Italia nel 2023,Qwen/Ollama + deterministic grounded rendering,True,False,3.087
+qwen2.5:3b,Quali fattori innalzano la stima in Italia nel 2023?,Qwen/Ollama + deterministic grounded rendering,True,False,2.477
+qwen2.5:3b,Quali fattori riducono la stima in Italia nel 2023?,Qwen/Ollama + deterministic grounded rendering,True,False,2.494
+qwen2.5:3b,Analizza la Francia nel 2022,Qwen/Ollama + deterministic grounded rendering,True,False,2.897
+qwen2.5:3b,Analizza la Germania nel 2023,Qwen/Ollama + deterministic grounded rendering,True,False,2.847
+qwen2.5:3b,Analizza la Spagna nel 2021,Qwen/Ollama + deterministic grounded rendering,True,False,2.865
+qwen3:4b,Analizza l’Italia nel 2023,Qwen/Ollama + deterministic grounded rendering,True,False,3.659
+qwen3:4b,Quali fattori innalzano la stima in Italia nel 2023?,Qwen/Ollama + deterministic grounded rendering,True,False,2.75
+qwen3:4b,Quali fattori riducono la stima in Italia nel 2023?,Qwen/Ollama + deterministic grounded rendering,True,False,2.723
+qwen3:4b,Analizza la Francia nel 2022,Qwen/Ollama + deterministic grounded rendering,True,False,6.4
+qwen3:4b,Analizza la Germania nel 2023,Qwen/Ollama + deterministic grounded rendering,True,False,5.971
+qwen3:4b,Analizza la Spagna nel 2021,Qwen/Ollama + deterministic grounded rendering,True,False,3.214

@@ -1,0 +1,32 @@
+﻿variable,source,dataset_code,filters,source_url,extraction_date
+GEO,Panel key,,Country label,,not applicable
+YEAR,Panel key,,Calendar year,,not applicable
+NEETRATE,Eurostat,edat_lfse_20,"{""age"": ""Y15-29"", ""sex"": ""T"", ""unit"": ""PC"", ""training"": ""NO_FE_NO_NFE"", ""wstatus"": ""NEMP""}",https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=en,unknown
+UNEMP,OECD,"OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,","{""AGE"": ""Y15T24"", ""SEX"": ""_T"", ""FREQ"": ""M"", ""ADJUSTMENT"": ""N""}","https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,",unknown
+EMP,Eurostat,yth_empl_020,"{""age"": ""Y15-24"", ""sex"": ""T"", ""unit"": ""PC"", ""c_birth"": ""TOTAL""}",https://ec.europa.eu/eurostat/databrowser/view/yth_empl_020/default/table?lang=en,unknown
+DROPOUT,Eurostat,sdg_04_10,"{""sex"": ""T""}",https://ec.europa.eu/eurostat/databrowser/view/sdg_04_10/default/table?lang=en,unknown
+TERED,Eurostat,sdg_04_20,"{""sex"": ""T""}",https://ec.europa.eu/eurostat/databrowser/view/sdg_04_20/default/table?lang=en,unknown
+AROPE,Derived,,"NEW if available; otherwise OLD + country mean(NEW-OLD), 2015–2020",,not applicable
+SPEXP,Eurostat,spr_exp_type,"{""unit"": ""PC_GDP"", ""spdeps"": ""TOTAL""}",https://ec.europa.eu/eurostat/databrowser/view/spr_exp_type/default/table?lang=en,unknown
+FAMEXP,Eurostat,spr_exp_ffa,"{""unit"": ""PC_GDP"", ""spdep"": ""SPR"", ""spdepm"": ""TOTAL""}",https://ec.europa.eu/eurostat/databrowser/view/spr_exp_ffa/default/table?lang=en,unknown
+GDP,Eurostat,nama_10_pc,"{""unit"": ""CP_PPS_EU27_2020_HAB"", ""na_item"": ""B1GQ""}",https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=en,unknown
+GINI,World Bank,SI.POV.GINI,{},https://data.worldbank.org/indicator/SI.POV.GINI,unknown
+FORNEET,Eurostat,edat_lfse_28,"{""age"": ""Y15-29"", ""sex"": ""T"", ""c_birth"": ""FOR"", ""unit"": ""PC"", ""training"": ""NO_FE_NO_NFE"", ""wstatus"": ""NEMP""}",https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_28/default/table?lang=en,unknown
+NATNEET,Eurostat,edat_lfse_28,"{""age"": ""Y15-29"", ""sex"": ""T"", ""c_birth"": ""NAT"", ""unit"": ""PC"", ""training"": ""NO_FE_NO_NFE"", ""wstatus"": ""NEMP""}",https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_28/default/table?lang=en,unknown
+FORGAP,Derived,,FORNEET - NATNEET,,not applicable
+MNEET,Eurostat,edat_lfse_20,"{""age"": ""Y15-29"", ""sex"": ""M"", ""unit"": ""PC"", ""training"": ""NO_FE_NO_NFE"", ""wstatus"": ""NEMP""}",https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=en,unknown
+FNEET,Eurostat,edat_lfse_20,"{""age"": ""Y15-29"", ""sex"": ""F"", ""unit"": ""PC"", ""training"": ""NO_FE_NO_NFE"", ""wstatus"": ""NEMP""}",https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=en,unknown
+GGAP,Derived,,FNEET - MNEET,,not applicable
+HOUSE,Eurostat,ilc_lvho07a,"{""age"": ""TOTAL"", ""sex"": ""T"", ""rskpovth"": ""TOTAL""}",https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table?lang=en,unknown
+HEALTH,OECD,"OECD.ELS.HD,DSD_HEALTH_STAT@DF_PHS,1.1","{""AGE"": ""Y15T24"", ""SEX"": ""_T"", ""HEALTH_STATUS"": ""G""}","https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_STAT@DF_PHS,1.1",unknown
+TEMP,OECD,"OECD.ELS.SAE,DSD_TEMP@DF_TEMP_I,1.0","{""AGE"": ""Y15T24"", ""SEX"": ""_T"", ""MEASURE"": ""EMP_TEMP""}","https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_TEMP@DF_TEMP_I,1.0",unknown
+INTERNET,Eurostat,isoc_ci_in_h,"{""unit"": ""PC_HH"", ""hhtyp"": ""TOTAL""}",https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_in_h/default/table?lang=en,unknown
+OVQ,Eurostat,lfsa_eoqgan,"{""age"": ""Y25-34"", ""sex"": ""T"", ""unit"": ""PC"", ""citizen"": ""TOTAL""}",https://ec.europa.eu/eurostat/databrowser/view/lfsa_eoqgan/default/table?lang=en,unknown
+LIFEXP,World Bank,SP.DYN.LE00.IN,{},https://data.worldbank.org/indicator/SP.DYN.LE00.IN,unknown
+INAC,Eurostat,edat_lfse_20,"{""age"": ""Y15-29"", ""sex"": ""T"", ""unit"": ""PC"", ""wstatus"": ""INAC""}",https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=en,unknown
+EDEXP,World Bank,SE.XPD.TOTL.GD.ZS,{},https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS,unknown
+SUICIDE,Eurostat,hlth_cd_acdr2,"{""age"": ""Y15-24"", ""sex"": ""T"", ""unit"": ""RT"", ""icd10"": ""X60-X84_Y870""}",https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_acdr2/default/table?lang=en,unknown
+CRIME,Eurostat,crim_off_cat,"{""freq"": ""A"", ""unit"": ""P_HTHAB"", ""iccs"": ""ICCS0101""}",https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=en,unknown
+PENSEXP,Eurostat,spr_exp_pens,"{""unit"": ""PC_GDP"", ""spdepb"": ""TOTAL"", ""spdepm"": ""TOTAL""}",https://ec.europa.eu/eurostat/databrowser/view/spr_exp_pens/default/table?lang=en,unknown
+AROPE_OLD,Eurostat,ilc_peps01,"{""age"": ""Y18-24"", ""sex"": ""T"", ""unit"": ""PC""}",https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01/default/table?lang=en,unknown
+AROPE_NEW,Eurostat,ilc_peps01n,"{""age"": ""Y18-24"", ""sex"": ""T"", ""unit"": ""PC""}",https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=en,unknown
